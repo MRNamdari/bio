@@ -1,0 +1,524 @@
+@import "tailwindcss";
+@import "../neumorphic.css";
+
+@theme {
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+}
+
+@layer base {
+  @font-face {
+    font-family: "Anjoman";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/Anjoman-Regular.woff2") format("woff2");
+  }
+
+  @font-face {
+    font-family: "Anjoman";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../assets/fonts/Anjoman-Medium.woff2") format("woff2");
+  }
+
+  @font-face {
+    font-family: "Anjoman";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../assets/fonts/Anjoman-SemiBold.woff2") format("woff2");
+  }
+
+  @font-face {
+    font-family: "Anjoman";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../assets/fonts/Anjoman-Bold.woff2") format("woff2");
+  }
+
+  @font-face {
+    font-family: "Anjoman";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("../assets/fonts/Anjoman-Heavy.woff2") format("woff2");
+  }
+
+  :root {
+    color-scheme: light;
+    --paper: #f6f6f6;
+    --ink: #1b2541;
+    --blue: #3046d5;
+    --lime: #ddff61;
+    --neu-surface: #f5f3ef;
+    --neu-text: #1b2541;
+    --neu-shade-strength: 7%;
+    --neu-highlight-strength: 90%;
+    font-family: "Anjoman", Tahoma, Arial, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+  }
+
+  body {
+    min-width: 320px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [dir="ltr"] {
+    font-family: "JetBrains Mono", "Courier New", monospace;
+  }
+}
+
+@layer components {
+  .page-shell {
+    width: min(100% - 2rem, 1120px);
+    margin-inline: auto;
+  }
+
+  .section-block {
+    margin-top: clamp(4.5rem, 9vw, 8rem);
+  }
+
+  .section-heading {
+    font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+    line-height: 1.25;
+    letter-spacing: -0.045em;
+  }
+
+  .micro-label {
+    font-family: "JetBrains Mono", "Courier New", monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.035em;
+    direction: ltr;
+    text-transform: uppercase;
+  }
+
+  .surface-card {
+    background: #fffdfa;
+  }
+
+  .project-card,
+  .experience-card,
+  .skill-card,
+  .teaching-card,
+  .education-card,
+  .paper-card,
+  .translation-card {
+    border-radius: 1.2rem;
+  }
+
+  .hero-panel {
+    background:
+      radial-gradient(
+        ellipse at 85% 83%,
+        rgb(79 104 255 / 45%),
+        transparent 37%
+      ),
+      linear-gradient(112deg, #17266f 0%, #263db5 56%, #354fe8 100%);
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(rgb(136 164 255 / 14%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(136 164 255 / 14%) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .project-feature {
+    background: #e6ebff;
+  }
+
+  .project-art {
+    background: #2c42c5;
+  }
+
+  .project-art .mini-window:nth-child(2) {
+    transform: translateY(-5px);
+  }
+
+  .experience-card {
+    min-height: 130px;
+  }
+
+  .feature-list li::marker {
+    color: var(--lime);
+  }
+
+  .translation-card {
+    background: #f0eee8;
+  }
+
+  .entry-nav,
+  .entry-hero-copy,
+  .entry-hero-art,
+  #top > div.mt-4.grid > div {
+    opacity: 0;
+  }
+
+  .entry-nav {
+    animation: page-enter-down 700ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  }
+
+  .entry-hero-copy {
+    animation: page-enter-right 850ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+  }
+
+  .entry-hero-art {
+    animation: page-enter-left 950ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
+  }
+
+  #top > div.mt-4.grid > div {
+    animation: page-enter-up 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  #top > div.mt-4.grid > div:nth-child(1) {
+    animation-delay: 480ms;
+  }
+
+  #top > div.mt-4.grid > div:nth-child(2) {
+    animation-delay: 560ms;
+  }
+
+  #top > div.mt-4.grid > div:nth-child(3) {
+    animation-delay: 640ms;
+  }
+
+  @keyframes page-enter-down {
+    from {
+      opacity: 0;
+      transform: translateY(-1rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes page-enter-right {
+    from {
+      opacity: 0;
+      transform: translateX(-2rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes page-enter-left {
+    from {
+      opacity: 0;
+      transform: translateX(2.25rem) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes page-enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .js-animations .section-block,
+  .js-animations body > footer {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .js-animations .section-block.is-visible,
+  .js-animations body > footer.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @supports (animation-delay: calc((sibling-index() - 1) * 60ms)) {
+    .js-animations
+      .section-block.is-visible
+      :is(
+        .project-card,
+        .experience-card,
+        .teaching-card,
+        .paper-card,
+        .education-card,
+        .translation-card,
+        .paper-entry,
+        .course-entry,
+        .skill-card,
+        .feature-list > li
+      ) {
+      animation: section-item-enter 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: calc((sibling-index() - 1) * 60ms);
+    }
+  }
+
+  @keyframes section-item-enter {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page-shell {
+      width: min(100% - 1.25rem, 1120px);
+    }
+
+    .section-block {
+      margin-top: 4.25rem;
+    }
+
+    .hero-panel {
+      min-height: auto;
+    }
+
+    .hero-art {
+      max-width: 430px;
+      margin-inline: auto;
+    }
+
+    .project-feature {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .js-animations .section-block,
+    .js-animations body > footer {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .js-animations
+      .section-block
+      :is(
+        .project-card,
+        .experience-card,
+        .teaching-card,
+        .paper-card,
+        .education-card,
+        .translation-card,
+        .paper-entry,
+        .course-entry,
+        .skill-card,
+        .feature-list > li
+      ) {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    :is(
+      .entry-nav,
+      .entry-hero-copy,
+      .entry-hero-art,
+      .hero-panel,
+      .section-block,
+      body > footer,
+      #top > div.mt-4.grid > div,
+      .section-block > div:first-child,
+      .project-card,
+      .experience-card,
+      .teaching-card,
+      .paper-card,
+      .education-card,
+      .translation-card,
+      .paper-entry,
+      .course-entry,
+      .skill-card,
+      .feature-list > li,
+      .section-block:last-child > div
+    ) {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+[class*="rounded"],
+[class*="before:rounded"]::before,
+[class*="after:rounded"]::after {
+  --radius-xs: calc(0.125rem * 3);
+  --radius-sm: calc(0.25rem * 3);
+  --radius-md: calc(0.375rem * 3);
+  --radius-lg: calc(0.5rem * 3);
+  --radius-xl: calc(0.75rem * 3);
+  --radius-2xl: calc(1rem * 3);
+  --radius-3xl: calc(1.5rem * 3);
+  --radius-4xl: calc(2rem * 3);
+  --radius-full: infinite;
+
+  corner-shape: squircle;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #121824;
+    --ink: #e5eaf3;
+    --blue: #a6b5ff;
+    --neu-surface: #252c3b;
+    --neu-text: #e5eaf3;
+    --neu-shade: #080c14;
+    --neu-shade-strength: 32%;
+    --neu-highlight: #68738b;
+    --neu-highlight-strength: 22%;
+    --neu-focus: #a6b5ff;
+  }
+
+  [class~="bg-[#fffdfa]"],
+  [class~="bg-white"],
+  [class~="bg-[#f5f6ff]"] {
+    background-color: #252c3b;
+  }
+
+  [class~="bg-[#e8eaff]"],
+  [class~="bg-[#e6ebff]"],
+  [class~="bg-[#e6edfb]"],
+  [class~="bg-[#dce4ff]"] {
+    background-color: #242f4b;
+  }
+
+  [class~="bg-[#edf2dc]"],
+  [class~="bg-[#e7efc9]"] {
+    background-color: #2c392e;
+  }
+
+  [class~="bg-[#eee9fa]"],
+  [class~="bg-[#e9e0fb]"],
+  [class~="bg-[#eee8fb]"] {
+    background-color: #332d48;
+  }
+
+  [class~="bg-[#f5dfcd]"],
+  [class~="bg-[#f8e5d7]"],
+  [class~="bg-[#f8e8dc]"] {
+    background-color: #3b302a;
+  }
+
+  [class~="bg-[#fffaf0]"] {
+    background-color: #343126;
+  }
+
+  [class~="bg-[#f0eee8]"] {
+    background-color: #30333b;
+  }
+
+  [class~="bg-[#bfcaff]"],
+  [class~="bg-[#b8a8ff]"] {
+    background-color: #51517d;
+  }
+
+  [class~="bg-[#1b2541]"] {
+    background-color: #101625;
+  }
+
+  [class~="bg-[#ddff61]"] {
+    color: #1b2541;
+  }
+
+  [class~="hover:bg-[#eef0ff]"]:hover {
+    background-color: #30394d;
+  }
+
+  [class~="text-[#1b2541]"] {
+    color: #e5eaf3;
+  }
+
+  [class~="bg-[#ddff61]"][class~="text-[#1b2541]"],
+  [class~="bg-[#ddff61]"][class~="text-[#19234b]"] {
+    color: #1b2541;
+  }
+
+  [class~="text-[#3046d5]"] {
+    color: #a6b5ff;
+  }
+
+  [class~="text-[#35512c]"] {
+    color: #b4d49b;
+  }
+
+  [class~="text-[#533b91]"] {
+    color: #c7b1f2;
+  }
+
+  [class~="text-[#78402a]"] {
+    color: #e8b99a;
+  }
+
+  [class~="text-slate-600"] {
+    color: #bac4d5;
+  }
+
+  [class~="text-slate-700"] {
+    color: #d0d7e3;
+  }
+
+  [class~="text-slate-500"] {
+    color: #9ba8bf;
+  }
+
+  [class~="neu-shadow-dark-[#13215f]"] {
+    --neu-shadow-dark: #080d35;
+  }
+
+  [class~="neu-shadow-light-[#435fdf]"] {
+    --neu-shadow-light: #5266c0;
+  }
+
+  [class~="neu-shadow-dark-[#192c91]"] {
+    --neu-shadow-dark: #101c57;
+  }
+
+  [class~="neu-shadow-light-[#8193ff]"] {
+    --neu-shadow-light: #6376d2;
+  }
+
+  [class~="neu-shadow-dark-[#111a36]"] {
+    --neu-shadow-dark: #090f20;
+  }
+
+  [class~="neu-shadow-light-[#394b82]"] {
+    --neu-shadow-light: #3b4c79;
+  }
+}
